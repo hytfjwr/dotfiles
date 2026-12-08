@@ -111,4 +111,19 @@ echo "$(date '+%F %T') cpu=$cpu streak=$streak $result evidence=$ev"
 /usr/bin/osascript -e "display notification \"$msg\" with title \"coreaudiod-watchdog\"" || true
 
 # Keep only the newest evidence directories.
-ls -1dt "$STATE_DIR"/evidence/*/ 2>/dev/null | tail -n +$((KEEP_EVIDENCE + 1)) | while read -r old; do rm -rf "$old"; done
+# Sort directories by modification time without parsing filenames from ls.
+evidence=()
+count=0
+for directory in "$STATE_DIR"/evidence/*; do
+    [[ -d "$directory" && ! -L "$directory" ]] || continue
+    index=$count
+    while (( index > 0 )) && [[ "$directory" -nt "${evidence[index - 1]}" ]]; do
+        evidence[index]=${evidence[index - 1]}
+        index=$((index - 1))
+    done
+    evidence[index]=$directory
+    count=$((count + 1))
+done
+for (( index = KEEP_EVIDENCE; index < count; index++ )); do
+    rm -rf -- "${evidence[index]}"
+done
