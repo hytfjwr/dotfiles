@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+
+cache="$HOME/.cache/hub"
+[[ -d "$cache" ]] || exit 0
+
+# Share the project's build lock; skip rather than wait for an active build.
+if [[ "${1:-}" != "--locked" ]]; then
+    exec /usr/bin/lockf -t 0 -k "$cache/cargo-serial.lock" "$0" --locked
+fi
+
+for target in "$cache"/target "$cache"/target-*; do
+    [[ -d "$target" && ! -L "$target" ]] || continue
+    incremental="$target/debug/incremental"
+    [[ -d "$incremental" && ! -L "$incremental" ]] || continue
+    for entry in "$incremental"/*; do
+        [[ -d "$entry" && ! -L "$entry" ]] || continue
+        # Check the whole subtree: directory timestamps alone miss file changes.
+        if ! recent=$(/usr/bin/find "$entry" \( -mtime -14 -o -atime -14 \) -print -quit); then
+            continue
+        fi
+        [[ -z "$recent" ]] || continue
+        /bin/rm -rf -- "$entry"
+    done
+done
