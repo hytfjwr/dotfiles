@@ -113,3 +113,7 @@ alias cdi="zi"
 
 # starship - cross-shell prompt (must be at the end so it wins over other prompt setup)
 eval "$(starship init zsh)"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
