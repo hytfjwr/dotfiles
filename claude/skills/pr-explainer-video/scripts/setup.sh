@@ -2,8 +2,9 @@
 # pr-explainer-video の環境準備（冪等）。
 #   1. node / ffmpeg / ffprobe / docker / Chrome の有無を確認する
 #   2. $PR_EXPLAINER_VIDEO_HOME に npm 依存を入れる
-#   3. 音声合成エンジン（既定 AivisSpeech、--voicevox で VOICEVOX）を Docker で起動する
-# usage: setup.sh [--voicevox] [--no-tts]
+#   3. --bgm なら BGM 用の SoundFont（GeneralUser GS）を取得する
+#   4. 音声合成エンジン（既定 AivisSpeech、--voicevox で VOICEVOX）を Docker で起動する
+# usage: setup.sh [--voicevox] [--no-tts] [--bgm]
 set -uo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -18,12 +19,18 @@ AIVIS_MODEL_UUID="6d11c6c2-f4a4-4435-887e-23dd60f8b8dd" # AivisHub 上の「に�
 VOICEVOX_NAME="voicevox"
 VOICEVOX_URL="http://127.0.0.1:50021"
 
-USE_VOICEVOX=0; NO_TTS=0
+SF2_URL="https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/97049183643d5fc5a9322a69c5b09efb667c6c3a/GeneralUser-GS.sf2"
+SF2_SHA256="9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+SF2_LICENSE_URL="https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/97049183643d5fc5a9322a69c5b09efb667c6c3a/documentation/LICENSE.txt"
+SF2_LICENSE_SHA256="7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be"
+
+USE_VOICEVOX=0; NO_TTS=0; USE_BGM=0
 for a in "$@"; do
   case "$a" in
     --voicevox) USE_VOICEVOX=1 ;;
     --no-tts) NO_TTS=1 ;;
-    -h|--help) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --bgm) USE_BGM=1 ;;
+    -h|--help) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "不明な引数: $a" >&2; exit 2 ;;
   esac
 done
@@ -46,7 +53,7 @@ if [ -z "$CHROME" ]; then
 fi
 if [ -n "$CHROME" ]; then say "  ok   Chrome ($CHROME)"; else say "  無い Chrome（CHROME_PATH で指定できる）"; MISSING+=("Chrome"); fi
 have whisper-cli && say "  ok   whisper-cli（任意。make_review.sh の文字起こし用）" || say "  なし whisper-cli（任意。無くても動く）"
-python3 -c 'import PIL' 2>/dev/null && say "  ok   python3 Pillow（peek.py 用）" || say "  なし Pillow（peek.py 用。pip install pillow）"
+python3 -c 'import PIL' 2>/dev/null && say "  ok   python3 Pillow（peek.py、stepsheet.py 用）" || say "  なし Pillow（peek.py、stepsheet.py 用。pip install pillow）"
 if [ ${#MISSING[@]} -gt 0 ]; then
   say "足りないもの: ${MISSING[*]}"
   say "macOS なら例: brew install node ffmpeg && brew install --cask docker google-chrome"
@@ -81,9 +88,32 @@ else
   fi
 fi
 
+# ---------- BGM の SoundFont（--bgm） ----------
+sha256_of() { shasum -a 256 "$1" | awk '{print $1}'; }
+fetch_verified() { # $1=url $2=出力先 $3=期待する SHA-256。.part に落として検証してから置く
+  local url="$1" dest="$2" want="$3"
+  if [ -f "$dest" ] && [ "$(sha256_of "$dest")" = "$want" ]; then say "  導入済み ($dest)"; return 0; fi
+  if curl -fsSL --retry 2 -o "$dest.part" "$url" && [ "$(sha256_of "$dest.part")" = "$want" ]; then
+    mv "$dest.part" "$dest"; say "  取得 ($dest)"; return 0
+  fi
+  rm -f "$dest.part"; say "  取得に失敗か SHA-256 が合わない: $url"; return 1
+}
+if [ "$USE_BGM" = 1 ]; then
+  say "== BGM の SoundFont (GeneralUser GS 2.0.3, $HOME_DIR/soundfont)"
+  if [ "$(uname -s)" = Darwin ] && xcrun --find swiftc >/dev/null 2>&1; then say "  ok   swiftc"
+  else say "  無い swiftc（BGM の生成は macOS の Xcode Command Line Tools の swiftc でだけ動く。xcode-select --install）"; MISSING+=("swiftc"); fi
+  if have curl && have shasum; then
+    mkdir -p "$HOME_DIR/soundfont"
+    fetch_verified "$SF2_URL" "$HOME_DIR/soundfont/GeneralUser-GS.sf2" "$SF2_SHA256" || MISSING+=("soundfont")
+    fetch_verified "$SF2_LICENSE_URL" "$HOME_DIR/soundfont/LICENSE-GeneralUser-GS.txt" "$SF2_LICENSE_SHA256" || MISSING+=("soundfont-license")
+  else
+    say "  curl か shasum が無いので取得できない"; MISSING+=("soundfont")
+  fi
+fi
+
 [ "$NO_TTS" = 1 ] && { say "== 音声合成エンジンは --no-tts で飛ばす"; [ ${#MISSING[@]} -eq 0 ] && exit 0 || exit 1; }
 
-# ---------- 3. 音声合成エンジン ----------
+# ---------- 4. 音声合成エンジン ----------
 alive() { curl -fsS -m 2 "$1/version" >/dev/null 2>&1; }
 wait_alive() { # $1=url
   local i; for i in $(seq 1 90); do alive "$1" && return 0; sleep 2; done; return 1
