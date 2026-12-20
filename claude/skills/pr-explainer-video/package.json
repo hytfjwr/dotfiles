@@ -6,6 +6,6 @@
   "dependencies": {
     "@fontsource/noto-sans-jp": "5.3.2",
     "@fontsource/roboto": "5.3.1",
-    "puppeteer-core": "26.0.0"
+    "puppeteer-core": "26.1.0"
   }
 }
