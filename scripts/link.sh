@@ -35,6 +35,7 @@ link() {
 # "<source relative to dotfiles>|<absolute target path>"
 LINKS=(
     # $HOME
+    "zsh/.zprofile|$HOME/.zprofile"
     "zsh/.zshrc|$HOME/.zshrc"
     "git/.gitconfig|$HOME/.gitconfig"
     "git/.gitconfig.local|$HOME/.gitconfig.local"
