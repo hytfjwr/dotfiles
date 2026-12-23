@@ -111,6 +111,15 @@ for entry in "${BUILT_LINKS[@]}"; do
     fi
 done
 
+# `npx skills add` links ~/.claude/skills/<name> to ../../.agents/skills/<name>.
+# ~/.claude/skills is itself a link into this repo, so that relative path
+# resolves from here; mirror ~/.agents into the repo root (ignored) to match.
+if [ ! -e "$DOTFILES_DIR/.agents" ]; then
+    mkdir -p "$HOME/.agents"
+    ln -sfn "$HOME/.agents" "$DOTFILES_DIR/.agents"
+    info "Linked $DOTFILES_DIR/.agents"
+fi
+
 # macOS editor config directories
 link_editor "VSCode" "$HOME/Library/Application Support/Code/User"
 link_editor "Cursor" "$HOME/Library/Application Support/Cursor/User"

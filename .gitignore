@@ -13,3 +13,6 @@ codex/config.toml
 git/.gitconfig.local
 git/.gitconfig-hytfjwr
 claude/settings.local.json
+
+# ~/.agents mirror so relative skill links from `npx skills add` resolve (see scripts/link.sh)
+/.agents
