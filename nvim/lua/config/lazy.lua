@@ -31,10 +31,8 @@ require("lazy").setup({
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
   install = { colorscheme = { "tokyonight", "habamax" } },
-  checker = {
-    enabled = true, -- check for plugin updates periodically
-    notify = false, -- notify on update
-  }, -- automatically check for plugin updates
+  -- 更新は :PluginCooldown で行う（公開直後の版を避けるため。手順は nvim/README.md）
+  checker = { enabled = false },
   performance = {
     rtp = {
       -- disable some rtp plugins
@@ -51,3 +49,5 @@ require("lazy").setup({
     },
   },
 })
+
+require("config.plugin_cooldown").setup()
