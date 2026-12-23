@@ -20,7 +20,7 @@ vim.keymap.set("n", "<leader><leader>", function()
 end, { desc = "Search Files" })
 
 vim.keymap.set("n", "<leader>sT", function()
-  require("telescope.builtin").treesitter()
+  Snacks.picker.treesitter()
 end, { desc = "Search Symbols (Treesitter)" })
 
 -- ペイン移動: Option + Cmd + 方向キー

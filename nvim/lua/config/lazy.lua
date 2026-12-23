@@ -13,7 +13,6 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
   end
 end
 vim.opt.rtp:prepend(lazypath)
-vim.o.winbar = "%{%v:lua.require'nvim-navic'.get_location()%}"
 
 require("lazy").setup({
   spec = {
