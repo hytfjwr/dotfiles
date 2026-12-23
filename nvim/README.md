@@ -14,6 +14,7 @@ Refer to the [documentation](https://lazyvim.github.io/installation) to get star
 4. `:PluginCooldown apply <name>` で入れる。名前を省くと、候補をまとめて入れる
 5. 動作を確かめて `lazy-lock.json` をコミットする。戻すときは、lock を元に戻して `:Lazy restore` を実行する
 
+- 起動画面では `u` で check、`U` で apply（候補をまとめて）を実行できる
 - 日数は、コミットの日付ではなく、このマシンの `check` で最初に見た日時から数える（コミットの日付は作者が自由に書ける）
 - `:Lazy update` と `:Lazy sync` は最新の版をそのまま入れるので使わない。`:Lazy restore` は lock の版を入れるので使ってよい
 - 急ぎの修正は、差分を見たうえで `:Lazy update <name>` で個別に入れる
