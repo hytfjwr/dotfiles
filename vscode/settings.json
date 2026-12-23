@@ -1,5 +1,4 @@
 {
-    "workbench.colorTheme": "One Dark Pro Monokai Darker",
     "reactSnippets.settings.prettierEnabled": true,
     "eslint.useFlatConfig": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -124,8 +123,6 @@
     "LaravelExtraIntellisense.phpCommand": "docker compose exec app php -r \"{code}\"",
     "geminicodeassist.codeGenerationPaneViewEnabled": true,
     "git.confirmSync": false,
-    "gitlens.ai.model": "vscode",
-    "gitlens.ai.vscode.model": "copilot:gpt-4.1",
     "explorer.confirmDragAndDrop": false,
     "LaravelExtraIntellisense.modelsPaths": [
         "app/Models"
@@ -145,7 +142,10 @@
     "php.suggest.basic": false,
     "intelephense.format.enable": true,
     "chat.instructionsFilesLocations": {
-        ".github/instructions": true
+        ".github/instructions": true,
+        ".claude/rules": true,
+        "~/.copilot/instructions": true,
+        "~/.claude/rules": true
     },
     "searchEverywhere.exclude": [
         "**/.git",
@@ -174,5 +174,22 @@
         "ignoredNames": []
     },
     "searchEverywhere.shouldDisplayNotificationInStatusBar": true,
-    "searchEverywhere.shouldHighlightSymbol": true
+    "searchEverywhere.shouldHighlightSymbol": true,
+    "python.defaultInterpreterPath": "/opt/homebrew/bin/python3",
+    "explorer.confirmDelete": false,
+    "dbt.beta.useQueryCache": true,
+    "remote.autoForwardPortsSource": "hybrid",
+    "window.autoDetectColorScheme": false,
+    "redhat.telemetry.enabled": true,
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml",
+        "**/dbt_project.yml",
+        "**/dbt_project.yaml"
+    ],
+    "workbench.colorTheme": "dbt Dark"
 }
