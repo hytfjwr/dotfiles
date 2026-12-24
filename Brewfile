@@ -82,6 +82,7 @@ brew "oniguruma"
 # Apps
 cask "wezterm@nightly"
 cask "ghostty"
+cask "rex-app"
 cask "neovide-app"
 cask "visual-studio-code"
 cask "gcloud-cli"

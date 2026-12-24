@@ -47,6 +47,7 @@ LINKS=(
     "karabiner|$HOME/.config/karabiner"
     "wezterm|$HOME/.config/wezterm"
     "ghostty|$HOME/.config/ghostty"
+    "rex|$HOME/.config/rex"
     "gh|$HOME/.config/gh"
     "statusbar/config.yml|$HOME/.config/statusbar/config.yml"
     "statusbar/plugins-lock.yml|$HOME/.config/statusbar/plugins-lock.yml"
