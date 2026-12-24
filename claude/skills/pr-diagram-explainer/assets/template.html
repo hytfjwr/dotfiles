@@ -2,35 +2,20 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="canvas.css">
 <style>
-  /* この図だけの調整はここに書く */
+  /* 色、書体、大きさの段階を最初に変数で決め、以下はすべてこの変数から取る */
+  :root { }
+  .fig { padding: 48px; }
 </style>
 </head>
 <body>
 <div class="fig">
-  <header>
-    <div class="title">図が答える問いへの答えを短く言い切る</div>
-    <div class="subtitle">前提を 1 行で（無ければ消す）</div>
-  </header>
-
-  <div class="legend">
-    <span><span class="dot" style="--c:#94a3b8"></span>凡例は色や形に意味があるときだけ</span>
-  </div>
-
-  <div class="row" style="--align:center">
-    <div class="node" id="a"><div class="name">名前</div><div class="sub mono">実例の識別子</div></div>
-    <div class="node changed" id="b"><div class="name">この PR で変わる箱</div><div class="sub mono">example_id</div></div>
-  </div>
-
-  <div class="caption">図から外した理由や制約は、ここに 1〜2 行か、PR 本文に書く。</div>
+  <h1></h1>
 </div>
 
-<script type="application/json" id="wires">
-[
-  {"from": "a", "to": "b", "label": "読む"}
-]
-</script>
+<!-- 要素どうしを id でつなぐ線（書式は wires.js の冒頭）。使わなければ下の 2 つの script を消す -->
+<script type="application/json" id="wires">[]</script>
 <script src="wires.js"></script>
 </body>
 </html>

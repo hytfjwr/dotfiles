@@ -1,0 +1,19 @@
+/* PR 解説図の土台。見た目（色、書体、形）は決めない。図ごとの <style> で決める。
+   幅は 1000px 固定。GitHub は幅およそ 880px で表示するので、15px の文字は 13px に縮む。 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body {
+  width: 1000px;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: Menlo, "SF Mono", Consolas, monospace; font-feature-settings: normal; white-space: nowrap; }
+.fig { position: relative; width: 1000px; overflow: hidden; }
+svg text { white-space: pre; }
+
+/* wires.js が描く線とラベル */
+svg.wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.wire-label { position: absolute; font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; transform: translate(-50%, -50%); padding: 1px 6px; }
